@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Daniel Sorvetes</title>
+<style>
+:root{--bg:#121212;--bg2:#1e1e1e;--card:#242424;--line:#333;--txt:#f5f5f5;--mut:#b0b0b0;--pink:#ff6fa5;--pink2:#ff8fb8;--mint:#4ade80;--amber:#fbbf24;--red:#f87171;--blue:#60a5fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+h1{font-size:1.4rem}h2{font-size:1.15rem;margin-bottom:.6rem}h3{font-size:1rem;margin:.8rem 0 .4rem}
+/* Splash */
+#splash{position:fixed;inset:0;background:linear-gradient(160deg,#1a0b12,#121212 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;animation:splashOut .6s ease 2.2s forwards}
+#splash .cone{font-size:5rem;animation:bounce 1s ease infinite alternate}
+#splash .logo{font-size:2.2rem;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,var(--pink),#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .8s ease both}
+#splash .sub{color:var(--mut);margin-top:.4rem;animation:fadeUp .8s .3s ease both}
+@keyframes bounce{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-14px) rotate(4deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+header{position:sticky;top:0;background:#1a1a1a;border-bottom:1px solid var(--line);padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem;z-index:10}
+header .cone{font-size:1.6rem}header small{color:var(--mut);display:block;font-size:.75rem}
+main{padding:1rem;max-width:760px;margin:0 auto 90px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#1a1a1a;border-top:1px solid var(--line);display:flex;z-index:10}
+nav button{flex:1;background:none;border:none;color:var(--mut);padding:.55rem 0 .65rem;font-size:.68rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:1.2rem}
+nav button.on{color:var(--pink)}
+nav .badge{background:var(--red);color:#fff;border-radius:999px;font-size:.6rem;padding:0 .35rem;margin-left:2px}
+.tab{display:none}.tab.on{display:block;animation:fadeUp .25s ease both}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem;margin-bottom:.7rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.mut{color:var(--mut);font-size:.85rem}.small{font-size:.8rem}
+input,select,textarea{width:100%;background:#161616;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:.6rem .7rem;font-size:1rem;margin:.25rem 0}
+input[type=date]{color-scheme:dark}
+label{font-size:.82rem;color:var(--mut);display:block;margin-top:.4rem}
+.btn{background:var(--pink);color:#fff;border:none;border-radius:999px;padding:.65rem 1.1rem;font-size:1rem;font-weight:700;cursor:pointer}
+.btn.ghost{background:#2c2c2c;color:var(--txt);border:1px solid var(--line)}
+.btn.green{background:#16a34a}.btn.small{padding:.35rem .8rem;font-size:.85rem}
+.btn.block{width:100%;margin-top:.6rem}
+.btn:disabled{opacity:.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.pill{display:inline-block;background:#2c2c2c;border-radius:999px;padding:.15rem .6rem;font-size:.75rem;color:var(--mut)}
+.pill.pendente{background:#3a2a00;color:var(--amber)}.pill.pago{background:#052e16;color:var(--mint)}
+.pill.fiado{background:#2a1030;color:var(--pink2)}
+.iconbtn{background:#2c2c2c;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.3rem .6rem;cursor:pointer;font-size:.9rem}
+.empty{text-align:center;color:var(--mut);padding:1.6rem .5rem}
+.empty .big{font-size:2.4rem;margin-bottom:.4rem}
+.qty{display:flex;align-items:center;gap:.5rem}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#2c2c2c;color:#fff;font-size:1.1rem;cursor:pointer}
+.total-box{background:#2a1030;border:1px solid #4a1a35;border-radius:14px;padding:.9rem;margin:.6rem 0}
+.total-box .big{font-size:1.5rem;font-weight:800}
+.flavor-chip{display:inline-flex;align-items:center;gap:.4rem;background:#2c2c2c;border:1px solid var(--line);border-radius:999px;padding:.35rem .4rem .35rem .8rem;margin:.2rem .2rem .2rem 0;font-size:.9rem}
+.flavor-chip button{background:none;border:none;color:var(--red);cursor:pointer;font-size:1rem}
+.tabs-mini{display:flex;gap:.4rem;margin-bottom:.7rem}
+.tabs-mini button{flex:1;background:#2c2c2c;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:.45rem 0;cursor:pointer;font-size:.85rem}
+.tabs-mini button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+@media print{
+  body{background:#fff;color:#000}
+  header,nav,#splash,.noprint{display:none!important}
+  main{max-width:100%;margin:0;padding:0}
+  .card{border:1px solid #999;background:#fff;color:#000;break-inside:avoid}
+  .total-box{background:#fff;border:1px solid #999;color:#000}
+}
+</style>
+</head>
+<body>
+<div id="splash"><div class="cone">🍦</div><div class="logo">Daniel Sorvetes</div><div class="sub">Sorvete bom, preço justo</div></div>
+<header><span class="cone">🍦</span><div><h1>Daniel Sorvetes</h1><small>Cardápio • Pedidos • Fiados</small></div></header>
+<main>
+<!-- CARDÁPIO -->
+<section class="tab on" id="tab-cardapio">
+  <h2>🍦 Cardápio</h2>
+  <div class="card">
+    <label>Nome do item</label><input id="mi-nome" placeholder="Ex.: Sorvete de chocolate">
+    <label>Preço (R$)</label><input id="mi-preco" type="number" step="0.01" min="0" inputmode="decimal" placeholder="5,00">
+    <button class="btn block" onclick="addMenuItem()">+ Adicionar item</button>
+  </div>
+  <div id="menu-list"></div>
+</section>
+<!-- SABORES -->
+<section class="tab" id="tab-sabores">
+  <h2>🎨 Sabores</h2>
+  <div class="tabs-mini">
+    <button class="on" onclick="flavorTab('sorvete',this)">Sorvetes</button>
+    <button onclick="flavorTab('calda',this)">Caldas</button>
+    <button onclick="flavorTab('tubaina',this)">Tubaína</button>
+  </div>
+  <div class="card">
+    <label id="fl-label">Novo sabor de sorvete</label>
+    <div class="row"><input id="fl-nome" placeholder="Ex.: Morango"><button class="btn" onclick="addFlavor()">Adicionar</button></div>
+  </div>
+  <div id="flavor-list"></div>
+</section>
+<!-- PAGAMENTOS -->
+<section class="tab" id="tab-pagamentos">
+  <h2>💳 Formas de pagamento</h2>
+  <div class="card">
+    <label>Forma de pagamento</label><input id="pm-nome" placeholder="Ex.: Cartão Infinity Pay">
+    <label>Taxa da maquininha (%) — deixe 0 se não tiver taxa</label><input id="pm-taxa" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0">
+    <button class="btn block" onclick="addPayment()">+ Adicionar forma de pagamento</button>
+  </div>
+  <div id="pay-list"></div>
+  <p class="mut small">A taxa é somada no total quando você escolher essa forma de pagamento no pedido. Ex.: R$ 10,00 com taxa de 3% = R$ 10,30.</p>
+</section>
+<!-- PEDIDOS / CARRINHO -->
+<section class="tab" id="tab-pedidos">
+  <h2>🛒 Pedidos / Carrinho</h2>
+  <div id="cart-empty" class="empty"><div class="big">🛒</div>Carrinho vazio.<br>Toque em <b>+ Adicionar</b> nos itens do cardápio para montar o pedido.</div>
+  <div id="cart-list"></div>
+  <div id="cart-box" style="display:none">
+    <div class="card">
+      <label>Nome de quem comprou</label><input id="ord-buyer" placeholder="Ex.: Maria">
+      <label>Desconto (R$)</label><input id="ord-discount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0,00">
+      <label>Forma de pagamento</label><select id="ord-pay"></select>
+      <div class="total-box">
+        <div class="row"><span>Subtotal</span><b id="ord-sub">R$ 0,00</b></div>
+        <div class="row"><span>Desconto</span><b id="ord-disc">− R$ 0,00</b></div>
+        <div class="row"><span>Taxa da maquininha</span><b id="ord-fee">R$ 0,00</b></div>
+        <div class="row"><span class="big">Total</span><span class="big" id="ord-total">R$ 0,00</span></div>
+      </div>
+      <div class="grid2">
+        <button class="btn green" onclick="finishOrder('pago')">✓ Concluir — Pago</button>
+        <button class="btn" onclick="finishOrder('fiado')">📒 Concluir — Fiado</button>
+      </div>
+      <button class="btn ghost block" onclick="clearCart()">Limpar carrinho</button>
+    </div>
+  </div>
+  <h3>Pedidos de hoje</h3>
+  <div id="orders-today"></div>
+</section>
+<!-- FIADOS -->
+<section class="tab" id="tab-fiados">
+  <h2>📒 Fiados</h2>
+  <div class="card"><div class="row"><span class="mut">Total a receber</span><b id="fiado-total" style="color:var(--amber)">R$ 0,00</b></div></div>
+  <div id="fiado-list"></div>
+</section>
+<!-- EXTRATO -->
+<section class="tab" id="tab-extrato">
+  <h2>🧾 Extrato</h2>
+  <div class="card noprint">
+    <div class="grid2">
+      <div><label>De</label><input id="ex-from" type="date"></div>
+      <div><label>Até</label><input id="ex-to" type="date"></div>
+    </div>
+    <label>Cliente (fiado — opcional)</label><select id="ex-client"><option value="">Todos</option></select>
+    <button class="btn block" onclick="renderExtrato()">Gerar extrato</button>
+    <div class="grid2" style="margin-top:.6rem">
+      <button class="btn ghost" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      <button class="btn ghost" onclick="shareExtrato()">📤 Compartilhar</button>
+    </div>
+    <p class="mut small">Para imprimir na Infinity Pay: toque em Compartilhar e envie para o app da maquininha ou WhatsApp; ou em Imprimir / PDF e salve como PDF. O app não consegue mandar direto para a impressora da maquininha.</p>
+  </div>
+  <div id="extrato-out"></div>
+</section>
+</main>
+<nav>
+  <button class="on" onclick="showTab('cardapio',this)"><span>🍦</span>Cardápio</button>
+  <button onclick="showTab('sabores',this)"><span>🎨</span>Sabores</button>
+  <button onclick="showTab('pagamentos',this)"><span>💳</span>Pagtos</button>
+  <button onclick="showTab('pedidos',this)"><span>🛒</span>Pedidos<span class="badge" id="cart-badge" style="display:none">0</span></button>
+  <button onclick="showTab('fiados',this)"><span>📒</span>Fiados<span class="badge" id="fiado-badge" style="display:none">0</span></button>
+  <button onclick="showTab('extrato',this)"><span>🧾</span>Extrato</button>
+</nav>
+<script>
+const LS='danielSorvetes.v1';
+let state=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.menu)return s}catch(e){}return{menu:[],flavors:{sorvete:[],calda:[],tubaina:[]},payments:[{id:uid(),name:'Dinheiro',fee:0},{id:uid(),name:'Pix',fee:0},{id:uid(),name:'Cartão Infinity Pay',fee:0}],cart:[],orders:[]};}
+function save(){localStorage.setItem(LS,JSON.stringify(state));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function today(){return new Date().toISOString().slice(0,10);}
+function fmtDate(d){if(!d)return'';const[a,b,c]=d.split('-');return c+'/'+b+'/'+a;}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function showTab(name,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('tab-'+name).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');renderAll();}
+let flavorCur='sorvete';
+function flavorTab(k,el){flavorCur=k;document.querySelectorAll('.tabs-mini button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('fl-label').textContent='Novo sabor de '+({sorvete:'sorvete',calda:'calda',tubaina:'tubaína'})[k];renderFlavors();}
+/* Cardápio */
+function addMenuItem(){const n=document.getElementById('mi-nome').value.trim();const p=parseFloat(document.getElementById('mi-preco').value.replace(',','.'));if(!n){alert('Digite o nome do item.');return;}if(isNaN(p)||p<0){alert('Digite um preço válido.');return;}state.menu.push({id:uid(),name:n,price:p});document.getElementById('mi-nome').value='';document.getElementById('mi-preco').value='';save();renderAll();}
+function delMenu(id){if(!confirm('Excluir este item do cardápio?'))return;state.menu=state.menu.filter(m=>m.id!==id);save();renderAll();}
+function addToCart(id){const m=state.menu.find(x=>x.id===id);if(!m)return;const c=state.cart.find(x=>x.menuId===id);if(c)c.qty++;else state.cart.push({menuId:id,name:m.name,price:m.price,qty:1});save();renderAll();}
+function changeQty(i,d){state.cart[i].qty+=d;if(state.cart[i].qty<=0)state.cart.splice(i,1);save();renderAll();}
+function clearCart(){state.cart=[];save();renderAll();}
+/* Sabores */
+function addFlavor(){const n=document.getElementById('fl-nome').value.trim();if(!n)return;state.flavors[flavorCur].push({id:uid(),name:n});document.getElementById('fl-nome').value='';save();renderFlavors();}
+function delFlavor(id){state.flavors[flavorCur]=state.flavors[flavorCur].filter(f=>f.id!==id);save();renderFlavors();}
+/* Pagamentos */
+function addPayment(){const n=document.getElementById('pm-nome').value.trim();const f=parseFloat(document.getElementById('pm-taxa').value.replace(',','.'))||0;if(!n){alert('Digite o nome da forma de pagamento.');return;}state.payments.push({id:uid(),name:n,fee:f});document.getElementById('pm-nome').value='';document.getElementById('pm-taxa').value='';save();renderAll();}
+function delPayment(id){state.payments=state.payments.filter(p=>p.id!==id);save();renderAll();}
+function setFee(id,val){const p=state.payments.find(x=>x.id===id);if(p){p.fee=parseFloat(val)||0;save();renderCart();}}
+/* Pedidos */
+function cartTotals(){const sub=state.cart.reduce((s,c)=>s+c.price*c.qty,0);const disc=Math.min(parseFloat(document.getElementById('ord-discount').value.replace(',','.'))||0,sub);const pay=state.payments.find(p=>p.id===document.getElementById('ord-pay').value);const fee=pay?((sub-disc)*pay.fee/100):0;return{sub,disc,fee,total:sub-disc+fee,pay};}
+function finishOrder(mode){if(!state.cart.length){alert('O carrinho está vazio.');return;}const buyer=document.getElementById('ord-buyer').value.trim()||'Cliente';const t=cartTotals();state.orders.unshift({id:uid(),date:today(),buyer,items:state.cart.map(c=>({...c})),subtotal:t.sub,discount:t.disc,fee:t.fee,total:t.total,payment:t.pay?t.pay.name:'',mode,status:mode==='fiado'?'pendente':'pago',paid:mode==='fiado'?0:t.total});state.cart=[];document.getElementById('ord-buyer').value='';document.getElementById('ord-discount').value='';save();renderAll();alert(mode==='fiado'?('Pedido anotado no fiado de '+buyer+'.'):'Pedido concluído!');showTab('fiados');}
+function fiadoBalance(o){return Math.max(0,o.total-(o.paid||0));}
+function baixaFiado(id){const o=state.orders.find(x=>x.id===id);if(!o)return;const resto=fiadoBalance(o);const v=prompt('Quanto '+o.buyer+' está pagando agora? Restam '+brl(resto)+'.',resto.toFixed(2).replace('.',','));if(v===null)return;const val=parseFloat(String(v).replace(',','.'));if(isNaN(val)||val<=0){alert('Valor inválido.');return;}o.paid=(o.paid||0)+Math.min(val,resto);if(fiadoBalance(o)<=0.009){o.status='pago';o.paid=o.total;}save();renderAll();}
+/* Extrato */
+function filteredOrders(){const from=document.getElementById('ex-from').value,to=document.getElementById('ex-to').value,cl=document.getElementById('ex-client').value;return state.orders.filter(o=>(!from||o.date>=from)&&(!to||o.date<=to)&&(!cl||o.buyer===cl));}
+function renderExtrato(){const list=filteredOrders();const tot=list.reduce((s,o)=>s+o.total,0);const rec=list.filter(o=>o.mode!=='fiado').reduce((s,o)=>s+o.total,0)+list.filter(o=>o.mode==='fiado').reduce((s,o)=>s+(o.paid||0),0);const pend=list.filter(o=>o.mode==='fiado').reduce((s,o)=>s+fiadoBalance(o),0);let h='<div class="card"><h3>Daniel Sorvetes — Extrato</h3><p class="mut small">Período: '+(document.getElementById('ex-from').value||'—')+' a '+(document.getElementById('ex-to').value||'—')+'</p>';if(!list.length)h+='<p class="mut">Nenhum pedido no período.</p>';list.forEach(o=>{h+='<div class="row" style="border-top:1px solid var(--line);padding:.5rem 0"><div><b>'+esc(o.buyer)+'</b> <span class="pill '+(o.mode==='fiado'?'fiado':'pago')+'">'+(o.mode==='fiado'?'Fiado':'Pago')+'</span> <span class="pill '+(o.status==='pago'?'pago':'pendente')+'">'+(o.status==='pago'?'Pago':'Pendente')+'</span><br><span class="mut small">'+fmtDate(o.date)+' • '+o.items.map(i=>i.qty+'x '+esc(i.name)).join(', ')+' • '+esc(o.payment||'')+'</span></div><b>'+brl(o.total)+'</b></div>';});h+='<div class="total-box"><div class="row"><span>Total vendido</span><b>'+brl(tot)+'</b></div><div class="row"><span>Recebido</span><b>'+brl(rec)+'</b></div><div class="row"><span>A receber (fiado)</span><b>'+brl(pend)+'</b></div></div></div>';document.getElementById('extrato-out').innerHTML=h;}
+function shareExtrato(){const list=filteredOrders();let txt='Daniel Sorvetes — Extrato\n';list.forEach(o=>{txt+='• '+o.buyer+' — '+fmtDate(o.date)+' — '+o.items.map(i=>i.qty+'x '+i.name).join(', ')+' — '+brl(o.total)+' ('+(o.status==='pago'?'Pago':'Pendente')+')\n';});txt+='Total: '+brl(list.reduce((s,o)=>s+o.total,0));if(navigator.share){navigator.share({title:'Extrato — Daniel Sorvetes',text:txt}).catch(()=>{});}else{window.print();}}
+/* Render */
+function renderAll(){renderMenu();renderFlavors();renderPayments();renderCart();renderFiados();renderOrdersToday();const cl=document.getElementById('ex-client');const cur=cl.value;cl.innerHTML='<option value="">Todos</option>'+[...new Set(state.orders.filter(o=>o.mode==='fiado').map(o=>o.buyer))].map(b=>'<option>'+esc(b)+'</option>').join('');cl.value=cur;}
+function renderMenu(){const el=document.getElementById('menu-list');if(!state.menu.length){el.innerHTML='<div class="empty"><div class="big">🍦</div>Cardápio vazio.<br>Adicione seu primeiro item acima.</div>';return;}el.innerHTML=state.menu.map(m=>'<div class="card"><div class="row"><div><b>'+esc(m.name)+'</b><br><span class="mut">'+brl(m.price)+'</span></div><div style="display:flex;gap:.4rem"><button class="btn small" onclick="addToCart(\''+m.id+'\')">+ Adicionar</button><button class="iconbtn" onclick="delMenu(\''+m.id+'\')">🗑️</button></div></div></div>').join('');}
+function renderFlavors(){const el=document.getElementById('flavor-list');const list=state.flavors[flavorCur];if(!list.length){el.innerHTML='<div class="empty">Nenhum sabor de '+flavorCur+' ainda.</div>';return;}el.innerHTML='<div class="card">'+list.map(f=>'<span class="flavor-chip">'+esc(f.name)+'<button onclick="delFlavor(\''+f.id+'\')">×</button></span>').join('')+'</div>';}
+function renderPayments(){document.getElementById('pay-list').innerHTML=state.payments.map(p=>'<div class="card"><div class="row"><div><b>'+esc(p.name)+'</b><br><span class="mut">Taxa: '+p.fee+'%</span></div><div style="display:flex;gap:.4rem;align-items:center"><input style="width:90px;margin:0" type="number" step="0.01" min="0" value="'+p.fee+'" onchange="setFee(\''+p.id+'\',this.value)" aria-label="Taxa %"><button class="iconbtn" onclick="delPayment(\''+p.id+'\')">🗑️</button></div></div></div>').join('')||'<div class="empty">Nenhuma forma de pagamento.</div>';}
+function renderCart(){const el=document.getElementById('cart-list');const box=document.getElementById('cart-box');const badge=document.getElementById('cart-badge');const n=state.cart.reduce((s,c)=>s+c.qty,0);badge.style.display=n?'':'none';badge.textContent=n;document.getElementById('cart-empty').style.display=state.cart.length?'none':'block';el.innerHTML=state.cart.map((c,i)=>'<div class="card"><div class="row"><div><b>'+esc(c.name)+'</b><br><span class="mut">'+brl(c.price)+' cada</span></div><div class="qty"><button onclick="changeQty('+i+',-1)">−</button><b>'+c.qty+'</b><button onclick="changeQty('+i+',1)">+</button><b style="min-width:70px;text-align:right">'+brl(c.price*c.qty)+'</b></div></div></div>').join('');box.style.display=state.cart.length?'block':'none';const sel=document.getElementById('ord-pay');const cur=sel.value;sel.innerHTML=state.payments.map(p=>'<option value="'+p.id+'">'+esc(p.name)+(p.fee?' ('+p.fee+'%)':'')+'</option>').join('');if(cur)sel.value=cur;const t=cartTotals();document.getElementById('ord-sub').textContent=brl(t.sub);document.getElementById('ord-disc').textContent='− '+brl(t.disc);document.getElementById('ord-fee').textContent=brl(t.fee);document.getElementById('ord-total').textContent=brl(t.total);}
+function renderOrdersToday(){const list=state.orders.filter(o=>o.date===today());document.getElementById('orders-today').innerHTML=list.length?list.map(o=>'<div class="card"><div class="row"><div><b>'+esc(o.buyer)+'</b> <span class="pill '+(o.mode==='fiado'?'fiado':'pago')+'">'+(o.mode==='fiado'?'Fiado':'Pago')+'</span> <span class="pill '+(o.status==='pago'?'pago':'pendente')+'">'+(o.status==='pago'?'Pago':'Pendente')+'</span><br><span class="mut small">'+o.items.map(i=>i.qty+'x '+esc(i.name)).join(', ')+'</span></div><b>'+brl(o.total)+'</b></div></div>').join(''):'<p class="mut">Nenhum pedido hoje ainda.</p>';}
+function renderFiados(){const list=state.orders.filter(o=>o.mode==='fiado');const pend=list.filter(o=>o.status!=='pago');document.getElementById('fiado-badge').style.display=pend.length?'':'none';document.getElementById('fiado-badge').textContent=pend.length;document.getElementById('fiado-total').textContent=brl(list.reduce((s,o)=>s+fiadoBalance(o),0));document.getElementById('fiado-list').innerHTML=list.length?list.map(o=>'<div class="card"><div class="row"><div><b>'+esc(o.buyer)+'</b> <span class="pill '+(o.status==='pago'?'pago':'pendente')+'">'+(o.status==='pago'?'Pago':'Pendente')+'</span><br><span class="mut small">'+fmtDate(o.date)+' • '+o.items.map(i=>i.qty+'x '+esc(i.name)).join(', ')+'</span></div><div style="text-align:right"><b>'+brl(o.total)+'</b><br><span class="mut small">Restam: '+brl(fiadoBalance(o))+'</span></div></div>'+(o.status!=='pago'?'<button class="btn small" style="margin-top:.5rem" onclick="baixaFiado(\''+o.id+'\')">Dar baixa (pagamento)</button>':'')+'</div>').join(''):'<div class="empty"><div class="big">📒</div>Nenhum fiado.<br>Conclua um pedido como Fiado para aparecer aqui.</div>';}
+document.getElementById('ord-discount').addEventListener('input',renderCart);
+document.getElementById('ord-pay').addEventListener('change',renderCart);
+renderAll();
+</script>
+</body>
+</html>
