@@ -1,1 +1,24 @@
-IyBEYW5pZWwgU29ydmV0ZXMg8J+NpgoKQXBwIGRhIHNvcnZldGVyaWEgRGFuaWVsIFNvcnZldGVzOiBjYXJkw6FwaW8sIHNhYm9yZXMsIHBhZ2FtZW50b3MsIGNhcnJpbmhvIGUgZmlhZG9zLgoKIyMgRnVuY2lvbmFsaWRhZGVzCi0gKipDYXJkw6FwaW8qKjogY29tZcOnYSB2YXppbyDigJQgYWRpY2lvbmUgaXRlbnMgZSBwcmXDp29zLgotICoqU2Fib3JlcyoqOiBsaXN0YXMgc2VwYXJhZGFzIGRlIHNvcnZldGUsIGNhbGRhIGUgdHViYcOtbmEuCi0gKipQYWdhbWVudG9zKio6IGZvcm1hcyBkZSBwYWdhbWVudG8gY29tIHRheGEgZGEgbWFxdWluaW5oYSAoZXguOiBDYXJ0w6NvIEluZmluaXR5IFBheSkuCi0gKipQZWRpZG9zIC8gQ2FycmluaG8qKjogbW9udGUgbyBwZWRpZG8sIGFub3RlIG8gbm9tZSBkZSBxdWVtIGNvbXByb3UsIGFwbGlxdWUgZGVzY29udG8gZW0gUiQgZSBjb25jbHVhIGNvbW8gUGFnbyBvdSBGaWFkby4KLSAqKkZpYWRvcyoqOiBub21lLCBkYXRhLCBpdGVucywgdG90YWwgcG9yIHBlc3NvYSwgYmFpeGEgcGFyY2lhbCBvdSB0b3RhbCAocGVuZGVudGUgYXTDqSBxdWl0YXIpLgotICoqRXh0cmF0byoqOiBwb3IgcGVyw61vZG8gZSBwb3IgY2xpZW50ZSwgY29tIGltcHJlc3PDo28gLyBQREYgKEltcHJpbWlyIOKGkiBTYWx2YXIgY29tbyBQREYpIGUgY29tcGFydGlsaGFtZW50byBwYXJhIGVudmlhciDDoCBJbmZpbml0eSBQYXkuCgpUZW1hIGVzY3VybywgYW5pbWHDp8OjbyBkZSBhYmVydHVyYSBlIGRhZG9zIHNhbHZvcyBubyBhcGFyZWxobyAobG9jYWxTdG9yYWdlLCBmdW5jaW9uYSBvZmZsaW5lKS4KCiMjIEFQSwpPIEFQSyDDqSBnZXJhZG8gYXV0b21hdGljYW1lbnRlIHBlbG8gR2l0SHViIEFjdGlvbnMgYSBjYWRhIHB1c2ggbmEgYnJhbmNoIGBtYWluYCAod29ya2Zsb3cgYC5naXRodWIvd29ya2Zsb3dzL2J1aWxkLWFway55bWxgKS4gQmFpeGUgbyBhcnF1aXZvIGVtICoqQWN0aW9ucyDihpIgQnVpbGQgQVBLIOKGkiBBcnRpZmFjdHMg4oaSIGRhbmllbC1zb3J2ZXRlcy1hcGsqKiAoYGFwcC1kZWJ1Zy5hcGtgKS4KClBhcmEgcm9kYXIgbG9jYWxtZW50ZToKYGBgYmFzaApucG0gaW5zdGFsbApucHggY2FwIGFkZCBhbmRyb2lkCm5weCBjYXAgc3luYyBhbmRyb2lkCmNkIGFuZHJvaWQgJiYgLi9ncmFkbGV3IGFzc2VtYmxlRGVidWcKYGBgCg==
+# Daniel Sorvetes 🍦
+
+App da sorveteria Daniel Sorvetes: cardápio, sabores, pagamentos, carrinho e fiados.
+
+## Funcionalidades
+- **Cardápio**: começa vazio — adicione itens e preços.
+- **Sabores**: listas separadas de sorvete, calda e tubaína.
+- **Pagamentos**: formas de pagamento com taxa da maquininha (ex.: Cartão Infinity Pay).
+- **Pedidos / Carrinho**: monte o pedido, anote o nome de quem comprou, aplique desconto em R$ e conclua como Pago ou Fiado.
+- **Fiados**: nome, data, itens, total por pessoa, baixa parcial ou total (pendente até quitar).
+- **Extrato**: por período e por cliente, com impressão / PDF (Imprimir → Salvar como PDF) e compartilhamento para enviar à Infinity Pay.
+
+Tema escuro, animação de abertura e dados salvos no aparelho (localStorage, funciona offline).
+
+## APK
+O APK é gerado automaticamente pelo GitHub Actions a cada push na branch `main` (workflow `.github/workflows/build-apk.yml`). Baixe o arquivo em **Actions → Build APK → Artifacts → daniel-sorvetes-apk** (`app-debug.apk`).
+
+Para rodar localmente:
+```bash
+npm install
+npx cap add android
+npx cap sync android
+cd android && ./gradlew assembleDebug
+```
