@@ -85,6 +85,7 @@ label{font-size:.82rem;color:var(--mut);display:block;margin-top:.4rem}
   <h2>🎨 Sabores</h2>
   <div class="tabs-mini">
     <button class="on" onclick="flavorTab('sorvete',this)">Sorvetes</button>
+    <button onclick="flavorTab('milkshake',this)">Milk-shake</button>
     <button onclick="flavorTab('calda',this)">Caldas</button>
     <button onclick="flavorTab('tubaina',this)">Tubaína</button>
   </div>
@@ -165,6 +166,14 @@ label{font-size:.82rem;color:var(--mut);display:block;margin-top:.4rem}
     <input id="opt-flavor-custom" placeholder="Digite o sabor" style="display:none">
     <label>Cobertura</label>
     <select id="opt-top"></select>
+    <label>Em qual?</label>
+    <select id="opt-container">
+      <option>Copo</option>
+      <option>Casquinha</option>
+      <option>Cascão</option>
+      <option>Pote</option>
+      <option>Copo máquina</option>
+    </select>
     <div class="grid2" style="margin-top:.8rem">
       <button class="btn ghost" onclick="closeOpt()">Cancelar</button>
       <button class="btn" onclick="confirmOpt()">Adicionar</button>
@@ -182,7 +191,7 @@ label{font-size:.82rem;color:var(--mut);display:block;margin-top:.4rem}
 <script>
 const LS='danielSorvetes.v1';
 let state=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.menu)return s}catch(e){}return{menu:[],flavors:{sorvete:[],calda:[],tubaina:[]},payments:[{id:uid(),name:'Dinheiro',fee:0},{id:uid(),name:'Pix',fee:0},{id:uid(),name:'Cartão Infinity Pay',fee:0}],cart:[],orders:[]};}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.menu){s.flavors=s.flavors||{};['sorvete','calda','tubaina','milkshake'].forEach(k=>{if(!Array.isArray(s.flavors[k]))s.flavors[k]=[];});return s;}}catch(e){}return{menu:[],flavors:{sorvete:[],calda:[],tubaina:[],milkshake:[]},payments:[{id:uid(),name:'Dinheiro',fee:0},{id:uid(),name:'Pix',fee:0},{id:uid(),name:'Cartão Infinity Pay',fee:0}],cart:[],orders:[]};}
 function save(){localStorage.setItem(LS,JSON.stringify(state));}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
@@ -191,16 +200,17 @@ function fmtDate(d){if(!d)return'';const[a,b,c]=d.split('-');return c+'/'+b+'/'+
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function showTab(name,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('tab-'+name).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');renderAll();}
 let flavorCur='sorvete';
-function flavorTab(k,el){flavorCur=k;document.querySelectorAll('.tabs-mini button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('fl-label').textContent='Novo sabor de '+({sorvete:'sorvete',calda:'calda',tubaina:'tubaína'})[k];renderFlavors();}
+function flavorTab(k,el){flavorCur=k;document.querySelectorAll('.tabs-mini button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('fl-label').textContent='Novo sabor de '+({sorvete:'sorvete',milkshake:'milk-shake',calda:'calda',tubaina:'tubaína'})[k];renderFlavors();}
 /* Cardápio */
 function addMenuItem(){const n=document.getElementById('mi-nome').value.trim();const p=parseFloat(document.getElementById('mi-preco').value.replace(',','.'));if(!n){alert('Digite o nome do item.');return;}if(isNaN(p)||p<0){alert('Digite um preço válido.');return;}state.menu.push({id:uid(),name:n,price:p});document.getElementById('mi-nome').value='';document.getElementById('mi-preco').value='';save();renderAll();}
 function delMenu(id){if(!confirm('Excluir este item do cardápio?'))return;state.menu=state.menu.filter(m=>m.id!==id);save();renderAll();}
 function isSorveteMilk(name){return /sorvete|milk/i.test(name||'');}
-function itemDesc(c){let s=c.name||'';if(c.flavor){s+=' — Sabor: '+c.flavor;s+=c.topping?' • Cobertura: '+c.topping:' • Sem cobertura';}return s;}
+function isMilk(name){return /milk/i.test(name||'');}
+function itemDesc(c){let s=c.name||'';if(c.container){s+=' — '+c.container;}if(c.flavor){s+=' — Sabor: '+c.flavor;s+=c.topping?' • Cobertura: '+c.topping:' • Sem cobertura';}return s;}
 let optMenu=null;
-function openOpt(id){const m=state.menu.find(x=>x.id===id);if(!m)return;optMenu=m;document.getElementById('opt-title').textContent=m.name;const fl=state.flavors.sorvete;const fsel=document.getElementById('opt-flavor');const fcustom=document.getElementById('opt-flavor-custom');if(fl.length){fsel.style.display='';fcustom.style.display='none';fcustom.value='';fsel.innerHTML=fl.map(f=>'<option>'+esc(f.name)+'</option>').join('')+'<option value="__outro">Outro sabor…</option>';}else{fsel.style.display='none';fcustom.style.display='';fcustom.value='';}fsel.onchange=function(){fcustom.style.display=(fsel.value==='__outro')?'':'none';};document.getElementById('opt-top').innerHTML='<option value="">Sem cobertura</option>'+state.flavors.calda.map(f=>'<option>'+esc(f.name)+'</option>').join('');document.getElementById('opt-modal').classList.add('on');}
+function openOpt(id){const m=state.menu.find(x=>x.id===id);if(!m)return;optMenu=m;document.getElementById('opt-title').textContent=m.name;const fl=isMilk(m.name)?(state.flavors.milkshake||[]):state.flavors.sorvete;const fsel=document.getElementById('opt-flavor');const fcustom=document.getElementById('opt-flavor-custom');if(fl.length){fsel.style.display='';fcustom.style.display='none';fcustom.value='';fsel.innerHTML=fl.map(f=>'<option>'+esc(f.name)+'</option>').join('')+'<option value="__outro">Outro sabor…</option>';}else{fsel.style.display='none';fcustom.style.display='';fcustom.value='';}fsel.onchange=function(){fcustom.style.display=(fsel.value==='__outro')?'':'none';};document.getElementById('opt-top').innerHTML='<option value="">Sem cobertura</option>'+state.flavors.calda.map(f=>'<option>'+esc(f.name)+'</option>').join('');document.getElementById('opt-container').value='Copo';document.getElementById('opt-modal').classList.add('on');}
 function closeOpt(){document.getElementById('opt-modal').classList.remove('on');optMenu=null;}
-function confirmOpt(){if(!optMenu)return;const fsel=document.getElementById('opt-flavor');const fcustom=document.getElementById('opt-flavor-custom');let flavor='';if(fsel.style.display!=='none'){flavor=fsel.value==='__outro'?fcustom.value.trim():fsel.value;}else{flavor=fcustom.value.trim();}if(!flavor){alert('Escolha ou digite o sabor.');return;}const topping=document.getElementById('opt-top').value||'';const m=optMenu;const c=state.cart.find(x=>x.menuId===m.id&&(x.flavor||'')===flavor&&(x.topping||'')===topping);if(c)c.qty++;else state.cart.push({menuId:m.id,name:m.name,price:m.price,qty:1,flavor:flavor,topping:topping});closeOpt();save();renderAll();}
+function confirmOpt(){if(!optMenu)return;const fsel=document.getElementById('opt-flavor');const fcustom=document.getElementById('opt-flavor-custom');let flavor='';if(fsel.style.display!=='none'){flavor=fsel.value==='__outro'?fcustom.value.trim():fsel.value;}else{flavor=fcustom.value.trim();}if(!flavor){alert('Escolha ou digite o sabor.');return;}const topping=document.getElementById('opt-top').value||'';const container=document.getElementById('opt-container').value||'Copo';const m=optMenu;const c=state.cart.find(x=>x.menuId===m.id&&(x.flavor||'')===flavor&&(x.topping||'')===topping&&(x.container||'')===container);if(c)c.qty++;else state.cart.push({menuId:m.id,name:m.name,price:m.price,qty:1,flavor:flavor,topping:topping,container:container});closeOpt();save();renderAll();}
 function addToCart(id){const m=state.menu.find(x=>x.id===id);if(!m)return;if(isSorveteMilk(m.name)){openOpt(id);return;}const c=state.cart.find(x=>x.menuId===id);if(c)c.qty++;else state.cart.push({menuId:id,name:m.name,price:m.price,qty:1});save();renderAll();}
 function changeQty(i,d){state.cart[i].qty+=d;if(state.cart[i].qty<=0)state.cart.splice(i,1);save();renderAll();}
 function clearCart(){state.cart=[];save();renderAll();}
