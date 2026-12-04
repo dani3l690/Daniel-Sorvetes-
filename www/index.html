@@ -207,8 +207,10 @@ label{font-size:.82rem;color:var(--mut);display:block;margin-top:.4rem}
 </nav>
 <script>
 const LS='danielSorvetes.v1';
+const SEED={sorvete:['Maracujá c/ Uva','Maracujá c/ Morango','Chocolate','Baunilha','Misto c/ B'],milkshake:['Baunilha','Uva','Morango','Chocolate','Blue Ice','Capuccino','Maracujá','Ovomaltine'],tubaina:['Uva','Limão','Guaraná']};
+function seedFlavors(f){Object.keys(SEED).forEach(k=>{if(!f[k].length)f[k]=SEED[k].map(name=>({id:uid(),name}));});}
 let state=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.menu){s.flavors=s.flavors||{};['sorvete','calda','tubaina','milkshake'].forEach(k=>{if(!Array.isArray(s.flavors[k]))s.flavors[k]=[];});if(!Array.isArray(s.orders))s.orders=[];s.orders.forEach(o=>{if(!Array.isArray(o.payments))o.payments=[];if(o.mode==='fiado'&&(o.paid||0)>0&&!o.payments.length){o.payments.push({id:uid(),amount:o.paid,method:o.payment||'—',date:o.date||today()});}});return s;}}catch(e){}return{menu:[],flavors:{sorvete:[],calda:[],tubaina:[],milkshake:[]},payments:[{id:uid(),name:'Dinheiro',fee:0},{id:uid(),name:'Pix',fee:0},{id:uid(),name:'Cartão Infinity Pay',fee:0}],cart:[],orders:[]};}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.menu){s.flavors=s.flavors||{};['sorvete','calda','tubaina','milkshake'].forEach(k=>{if(!Array.isArray(s.flavors[k]))s.flavors[k]=[];});seedFlavors(s.flavors);if(!Array.isArray(s.orders))s.orders=[];s.orders.forEach(o=>{if(!Array.isArray(o.payments))o.payments=[];if(o.mode==='fiado'&&(o.paid||0)>0&&!o.payments.length){o.payments.push({id:uid(),amount:o.paid,method:o.payment||'—',date:o.date||today()});}});return s;}}catch(e){}const f={sorvete:[],calda:[],tubaina:[],milkshake:[]};seedFlavors(f);return{menu:[],flavors:f,payments:[{id:uid(),name:'Dinheiro',fee:0},{id:uid(),name:'Pix',fee:0},{id:uid(),name:'Cartão Infinity Pay',fee:0}],cart:[],orders:[]};}
 function save(){localStorage.setItem(LS,JSON.stringify(state));}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
